@@ -1,0 +1,248 @@
+body {
+    letter-spacing: -0.011em;
+    font-family: 'Inter var', sans-serif;
+    font-size: 16px;
+    color: #34495e;
+    background: #f1f3f5;
+}
+
+/* adjustment for sidebar */
+#root,
+.App {
+    margin-right: 7.5em
+}
+
+h1 {
+    font-weight: 900;
+    margin: 0.4em 0 0.6em;
+}
+
+.App__charts {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: -0.5em;
+}
+
+.Chart__square__container {
+    height: 350px;
+    width: 350px;
+}
+
+.Chart__rectangle__container,
+.Chart__rectangle__large__container {
+    height: 350px;
+    min-width: 350px;
+    width: calc(100% + 1em);
+    flex: 1;
+}
+
+.Chart__rectangle,
+.Chart__rectangle__large {
+    width: 100%;
+    height: 100%;
+}
+
+.Chart__square {
+    width: 100%;
+    height: 100%;
+}
+
+.Chart__rectangle.zoomed,
+.Chart__rectangle__large.zoomed,
+.Chart__square.zoomed {
+    height: 100%;
+    width: 100%;
+}
+
+.Chart__rectangle__container,
+.Chart__rectangle__large__container,
+.Chart__square__container {
+    margin: 0.5em;
+}
+
+.Chart__rectangle,
+.Chart__rectangle__large,
+.Chart__square {
+    padding: 0.6em 1em;
+}
+
+.resize-animation-stopper .Chart * {
+    transition: none !important;
+}
+
+@media screen and (min-width: 1004px) {
+    .open main {
+        margin-left: 0 !important;
+    }
+
+    .Chart__rectangle__container {
+        min-width: 550px;
+    }
+
+    .Chart__rectangle__large__container {
+        min-width: 750px;
+    }
+}
+
+@media screen and (max-width: 763px) {
+
+    .containerOnDesktop {
+        display: none;
+        visibility: hidden;
+    }
+
+    .containerOnDesktop * {
+        display: none;
+        visibility: hidden;
+    }
+
+    .Chart__rectangle__container,
+    .Chart__rectangle__large__container,
+    .Chart__square__container {
+        min-width: calc(100vw - 48px);
+        width: calc(100vw - 48px);
+        height: calc(100vw - 48px);
+    }
+
+    .Chart__rectangle__container .Chart,
+    .Chart__rectangle__large__container .Chart,
+    .Chart__square__container .Chart {
+        width: calc(100vw - 48px);
+        height: calc(100vw - 48px);
+    }
+}
+
+.Chart__rectangle__container,
+.Chart__rectangle__large__container,
+.Chart__square__container {
+    background: #fff
+}
+
+.gridOnDesktop__left,
+.gridOnDesktop__right {
+    padding-bottom: 15px !important;
+}
+
+.gridOnDesktop__right {
+    padding-right: 0 !important;
+    margin-right: 0 !important;
+}
+
+.gridOnDesktop__right div {
+    text-align: right;
+}
+
+.Chart {
+    overflow: visible;
+}
+
+.Chart text {
+    fill: #95a5a6;
+}
+
+.Chart__rectangle__large.active,
+.Chart__rectangle.active,
+.Chart__square.active {
+    border: 1px solid var(--mui-palette-primary-main);
+}
+
+.Chart__rectangle__large.outOfFocus .Axis__line,
+.Chart__rectangle.outOfFocus .Axis__line,
+.Chart__square.outOfFocus .Axis__line {
+    stroke: var(--mui-palette-background-primary);
+}
+
+.Chart__rectangle__large.outOfFocus .Circles,
+.Chart__rectangle.outOfFocus .Circles,
+.Chart__square.outOfFocus .Circles {
+    fill: var(--mui-palette-background-primary);
+}
+
+.Chart__rectangle__large.outOfFocus .Polyline--type-line,
+.Chart__rectangle.outOfFocus .Polyline--type-line,
+.Chart__square.outOfFocus .Polyline--type-line {
+    stroke: var(--mui-palette-background-primary);
+}
+
+.Chart__rectangle__large.outOfFocus .Polyline--type-circle,
+.Chart__rectangle.outOfFocus .Polyline--type-circle,
+.Chart__square.outOfFocus .Polyline--type-circle {
+    stroke: var(--mui-palette-background-primary);
+}
+
+.Chart__rectangle__large.outOfFocus .Polyline--type-area,
+.Chart__rectangle.outOfFocus .Polyline--type-area,
+.Chart__square.outOfFocus .Polyline--type-area {
+    fill: var(--mui-palette-background-primary);
+}
+
+.Chart__rectangle__large.outOfFocus .Arc--type-pie,
+.Chart__rectangle.outOfFocus .Arc--type-pie,
+.Chart__square.outOfFocus .Arc--type-pie {
+    fill: var(--mui-palette-background-primary);
+}
+
+.Chart__rectangle__large.outOfFocus .Arc--type-donut,
+.Chart__rectangle.outOfFocus .Arc--type-donut,
+.Chart__square.outOfFocus .Arc--type-donut {
+    fill: var(--mui-palette-background-primary);
+}
+
+.Chart__rectangle__large.outOfFocus .Axis__tick,
+.Chart__rectangle.outOfFocus .Axis__tick,
+.Chart__square.outOfFocus .Axis__tick {
+    fill: var(--mui-palette-background-primary);
+}
+
+.Chart__rectangle__large.outOfFocus .Axis__label,
+.Chart__rectangle.outOfFocus .Axis__label,
+.Chart__square.outOfFocus .Axis__label {
+    fill: var(--mui-palette-background-primary);
+}
+
+.config-closed .App__charts__config {
+    display: none;
+}
+
+.config-open .App__charts__config {
+    display: block;
+}
+
+.config__select {
+    margin-left: 10px;
+    margin-right: 10px;
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+
+.config__button {
+    margin-left: 10px !important;
+    margin-right: 10px !important;
+}
+
+.config__divider {
+    margin-top: 15px !important;
+    margin-bottom: 20px !important;
+}
+
+.config__select * {
+    color: var(--mui-palette-primary-main);
+}
+
+.imgLink {
+    margin: 5px 0 0 10px;
+}
+
+.headerSvg {
+    height: 28px;
+    width: 28px;
+}
+
+.headerSvg [fill='#123456'] {
+    fill: #f8f9fa;
+}
+
+.headerSvg:hover [fill='#123456'] {
+    fill: #eceff1;
+}
